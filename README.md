@@ -1,4 +1,5 @@
 🌾 Yield Crop Prediction
+
 📌 Project Overview
 This project predicts crop yield using machine learning, weather data, and a modern full‑stack architecture. It integrates a trained XGBoost Regressor model with a FastAPI backend and a React frontend, providing an interactive interface for farmers, researchers, and policymakers to make data‑driven agricultural decisions.
 
