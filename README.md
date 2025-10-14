@@ -29,12 +29,11 @@ This project predicts crop yield using machine learning, weather data, and a mod
   
 👥 Contributors
 - Shubham Kumar – React Developer (Frontend development)
-- Sudhanshu Kumar – Game Developer (UI architecture design)
+- Sudhanshu Kumar Suman – Game Developer (UI architecture design)
 - Raushan Kumar – Backend & Machine Learning (FastAPI integration, model training & deployment)
   
 🎯 Future Improvements
 - Deploy full‑stack app on Render / Railway / Hugging Face Spaces
-- Add Streamlit dashboard for quick demos
 - Expand dataset with satellite imagery and soil health data
 - Implement CI/CD for automated testing and deployment
   
