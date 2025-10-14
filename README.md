@@ -7,11 +7,11 @@ This project predicts crop yield using machine learning, weather data, and a mod
 - Backend: FastAPI for serving ML predictions and handling API requests
 - Model: XGBoost Regressor trained and serialized as .pkl for fast inference
 - Weather API Integration: Real‑time weather data incorporated into predictions
-- Performance: Achieved 91% RMSE accuracy on test data
+- Performance: Achieved 91 RMSE Score on test data
 - Modular, reproducible codebase with clear separation of concerns
 
 🛠️ Tech Stack
-- Frontend: React, Axios, Tailwind/Material UI (if used)
+- Frontend: React
 - Backend: FastAPI, Uvicorn
 - Machine Learning: Python, XGBoost, Scikit‑learn, Pandas, NumPy
 - APIs: Weather API (e.g., OpenWeatherMap)
