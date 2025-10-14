@@ -16,7 +16,7 @@ This project predicts crop yield using machine learning, weather data, and a mod
 - Machine Learning: Python, XGBoost, Scikit‑learn, Pandas, NumPy
 - APIs: Weather API (e.g., OpenWeatherMap)
 - Version Control: Git & GitHub
-- 
+  
 📊 Dataset
 - Source: [(https://www.kaggle.com/datasets/rkmaurya93/indian-soil-csv)]
 - Features: Rainfall, temperature, soil type, fertilizer usage, crop type, etc.
