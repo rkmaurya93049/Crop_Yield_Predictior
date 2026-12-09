@@ -3,7 +3,7 @@ uvicorn[standard]
 pandas
 scikit-learn
 xgboost
-category_encoders
+category_encoders==2.6.3
 joblib
 pydantic
 gradio
