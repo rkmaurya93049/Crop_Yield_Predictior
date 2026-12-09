@@ -29,7 +29,7 @@ with gr.Blocks(title="Crop Yield Predictor API") as demo:
 
 # Launch Gradio natively so HF ZeroGPU handles port/proxy binding,
 # then attach FastAPI routes directly onto demo.app.
-demo.launch(prevent_thread_lock=True)
+demo.launch(ssr_mode=False, prevent_thread_lock=True)
 
 demo.app.add_api_route("/api", root, methods=["GET"])
 demo.app.add_api_route("/health", health, methods=["GET"])
