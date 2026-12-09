@@ -4,7 +4,7 @@
   justify-content: center;
   align-items: center;
   position: relative;
-  background-image: url("D:\project\Soil_Buddy\crop-yield-frontend\public\background2.jpg");
+  background-image: url("../assets/background2.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -27,7 +27,7 @@
   width: 90%;
   min-height: 600px;
   position: relative;
-  background-image: url("D:\project\Soil_Buddy\crop-yield-frontend\public\MainDialogueBox.png");
+  background-image: url("../assets/MainDialogueBox.png");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;

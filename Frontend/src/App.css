@@ -30,7 +30,7 @@
 /* App.css
 @font-face {
   font-family: "Copperplate Gothic Bold";
-  src: url("/fonts/CopperplateGothicBold.ttf") format("truetype");
+  src: url("./assets/copperplategothic_bold.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }

@@ -10,12 +10,18 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+const API_BASE = (
+  process.env.REACT_APP_API_URL || "https://rkmaurya-crop-yield-api.hf.space"
+).replace(/\/+$/, "");
+
 function OutputPage({ result, response, onPredictAgain }) {
   const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
     if (response.soil && response.crop) {
-      fetch(`http://127.0.0.1:8000/yield-data?soil=${response.soil}&crop=${response.crop}`)
+      fetch(
+        `${API_BASE}/yield-data?soil=${encodeURIComponent(response.soil)}&crop=${encodeURIComponent(response.crop)}`
+      )
 
         .then((res) => res.json())
         .then((data) => {
@@ -40,7 +46,7 @@ function OutputPage({ result, response, onPredictAgain }) {
             <h2 className="output-title">Yield Predicted</h2>
 
             <div className="result-box">
-              <span>Result:</span> <strong>{result} Kg / Hectare</strong>
+              <span>Result:</span> <strong>{result} Tons / Hectare</strong>
             </div>
 
             <div className="response-box">

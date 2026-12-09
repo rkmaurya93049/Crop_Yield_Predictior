@@ -118,7 +118,7 @@ const Signup = () => {
           </p>
         </div>
         <div className="image-section">
-          <img src="/LogInImage.png" alt="Farmer signing up" />
+          <img src={`${process.env.PUBLIC_URL}/LogInImage.png`} alt="Farmer signing up" />
         </div>
       </div>
     </div>

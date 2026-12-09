@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/Crop_Yield_Predictior/static/css/main.5c4eb12d.css",
+    "main.js": "/Crop_Yield_Predictior/static/js/main.1f6195e8.js",
+    "static/js/453.e501b7fd.chunk.js": "/Crop_Yield_Predictior/static/js/453.e501b7fd.chunk.js",
+    "static/media/LogInBG.png": "/Crop_Yield_Predictior/static/media/LogInBG.c75ced487f073563bde0.png",
+    "static/media/MainDIalogueBoxDesigned.png": "/Crop_Yield_Predictior/static/media/MainDIalogueBoxDesigned.7220040aba338318a1e2.png",
+    "static/media/MainDialogueBox.png": "/Crop_Yield_Predictior/static/media/MainDialogueBox.f2599507ee666822d520.png",
+    "static/media/background2.jpg": "/Crop_Yield_Predictior/static/media/background2.00889e13865741933ac6.jpg",
+    "index.html": "/Crop_Yield_Predictior/index.html",
+    "main.5c4eb12d.css.map": "/Crop_Yield_Predictior/static/css/main.5c4eb12d.css.map",
+    "main.1f6195e8.js.map": "/Crop_Yield_Predictior/static/js/main.1f6195e8.js.map",
+    "453.e501b7fd.chunk.js.map": "/Crop_Yield_Predictior/static/js/453.e501b7fd.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.5c4eb12d.css",
+    "static/js/main.1f6195e8.js"
+  ]
+}

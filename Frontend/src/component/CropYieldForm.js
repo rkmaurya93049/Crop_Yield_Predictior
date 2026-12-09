@@ -3,6 +3,10 @@ import "./CropYieldForm.css";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import OutputPage from "./OutputPage";
 
+const API_BASE = (
+  process.env.REACT_APP_API_URL || "https://rkmaurya-crop-yield-api.hf.space"
+).replace(/\/+$/, "");
+
 const CropYieldForm = () => {
   const [formData, setFormData] = useState({
     Soil_Type: "",
@@ -18,6 +22,7 @@ const CropYieldForm = () => {
 
   const [weather, setWeather] = useState(null);
   const [prediction, setPrediction] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -29,82 +34,99 @@ const CropYieldForm = () => {
 
   const fetchWeatherByCoords = async (lat, lon) => {
     try {
-      const apiKey = "00bd7c52e0f29642407adab25cb70894";
       const res = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`
       );
       const data = await res.json();
 
-      if (res.status !== 200) {
-        alert("Error: " + data.message);
+      if (!res.ok || !data.current) {
+        alert("Unable to fetch live weather data.");
         return;
       }
 
-      const weatherId = data.weather[0].id;
+      const code = Number(data.current.weather_code);
       let mappedCondition = "Sunny";
-
-      if (weatherId >= 200 && weatherId < 600) {
+      if (code >= 51) {
         mappedCondition = "Rainy";
-      } else if (weatherId >= 600 && weatherId < 800) {
-        mappedCondition = "Cloudy";
-      } else if (weatherId >= 700 && weatherId < 800) {
-        mappedCondition = "Cloudy";
-      } else if (weatherId === 800) {
-        mappedCondition = "Sunny";
-      } else if (weatherId > 800) {
+      } else if (code >= 1) {
         mappedCondition = "Cloudy";
       }
 
       setWeather(data);
       setFormData((prev) => ({
         ...prev,
-        location: data.name || prev.location,
-        Temperature_Celsius: data.main.temp,
+        location: prev.location || `${lat.toFixed(2)}, ${lon.toFixed(2)}`,
+        Temperature_Celsius: Math.round(data.current.temperature_2m),
         Weather_Condition: mappedCondition,
       }));
     } catch (err) {
       console.error("Error fetching weather:", err);
+      alert("Unable to fetch live weather data.");
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (formData.Rainfall_mm < 100) {
-      alert("Rainfall is too low.");
+    const rainfall = Number(formData.Rainfall_mm);
+    const temp = Number(formData.Temperature_Celsius);
+    const days = Number(formData.Days_to_Harvest);
+
+    if (rainfall < 100) {
+      alert("Rainfall is too low (min 100 mm).");
       return;
-    } else if (formData.Rainfall_mm > 1000) {
-      alert("Rainfall is too high");
+    } else if (rainfall > 1000) {
+      alert("Rainfall is too high (max 1000 mm).");
       return;
     }
 
-    if (formData.Temperature_Celsius < -10) {
-      alert("Temperature is too cold.");
+    if (temp < -10) {
+      alert("Temperature is too cold (min -10 °C).");
       return;
-    } else if (formData.Temperature_Celsius > 60) {
-      alert("Temperature is too hot.");
-      return;
-    }
-
-    if (formData.Days_to_Harvest < 60) {
-      alert("Harvest time is too early.");
-      return;
-    } else if (formData.Days_to_Harvest > 150) {
-      alert("Harvest time is too late.");
+    } else if (temp > 60) {
+      alert("Temperature is too hot (max 60 °C).");
       return;
     }
 
+    if (days < 60) {
+      alert("Harvest time is too early (min 60 days).");
+      return;
+    } else if (days > 150) {
+      alert("Harvest time is too late (max 150 days).");
+      return;
+    }
+
+    const payload = {
+      Soil_Type: formData.Soil_Type,
+      Crop: formData.Crop,
+      Rainfall_mm: rainfall,
+      Temperature_Celsius: temp,
+      Fertilizer_Used: Boolean(formData.Fertilizer_Used),
+      Irrigation_Used: Boolean(formData.Irrigation_Used),
+      Weather_Condition: formData.Weather_Condition,
+      Days_to_Harvest: Math.round(days),
+    };
+
+    setLoading(true);
     try {
-      const res = await fetch("http://127.0.0.1:8000/predict", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          accept: "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const callPredict = () =>
+        fetch(`${API_BASE}/predict`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+      let res = await callPredict();
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        await fetch(`${API_BASE}/health`).catch(() => {});
+        res = await callPredict();
+      }
+
       if (!res.ok) {
-        const err = await res.json();
+        const err = await res.json().catch(() => ({}));
         alert("Error: " + (err.detail || res.statusText));
         return;
       }
@@ -112,7 +134,9 @@ const CropYieldForm = () => {
       setPrediction(data.predicted_yield);
     } catch (err) {
       console.error("Error fetching prediction:", err);
-      alert("Failed to connect to backend");
+      alert("Backend server is waking up or unreachable. Please try again in a few seconds.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -136,7 +160,7 @@ const CropYieldForm = () => {
     setPrediction(null);
   };
 
-  if (prediction) {
+  if (prediction !== null) {
     return (
       <OutputPage
         result={prediction}
@@ -169,9 +193,9 @@ const CropYieldForm = () => {
           >
             <option value="">Not Selected</option>
             <option value="Sandy">Sandy</option>
-            <option value="Loamy">Loamy</option>
+            <option value="Loam">Loamy</option>
             <option value="Clay">Clay</option>
-            <option value="Black">Black Soil</option>
+            <option value="Silt">Silt</option>
           </select>
         </div>
 
@@ -212,7 +236,7 @@ const CropYieldForm = () => {
             <label>Weather Details</label>
             <div className="toggle-wrapper">
               <img
-                src="/weath.png" 
+                src={`${process.env.PUBLIC_URL}/weath.png`}
                 alt="GPS"
                 className="toggle-icon"
               />
@@ -304,8 +328,8 @@ const CropYieldForm = () => {
           ></div>
         </div>
 
-        <button type="submit" className="submit-btn">
-          Predict Yield
+        <button type="submit" className="submit-btn" disabled={loading}>
+          {loading ? "Predicting..." : "Predict Yield"}
         </button>
       </form>
     </div>

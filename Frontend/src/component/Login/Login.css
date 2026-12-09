@@ -9,7 +9,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 60px 20px;
-   background: url("D:\project\Soil_Buddy\crop-yield-frontend\public\LogInBG.png");
+  background: url("../../assets/LogInBG.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

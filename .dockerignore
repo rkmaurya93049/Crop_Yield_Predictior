@@ -1,0 +1,14 @@
+.git
+Frontend
+Resources
+Backend/model_training_code
+market-prediction.ipynb
+**/__pycache__
+**/*.py[cod]
+.env
+.env.*
+.venv
+venv
+node_modules
+.DS_Store
+Thumbs.db

@@ -70,7 +70,7 @@ const Login = () => {
           </form>
         </div>
         <div className="image-section">
-          <img src="/LogInImage.png" alt="Farmer with phone" />
+          <img src={`${process.env.PUBLIC_URL}/LogInImage.png`} alt="Farmer with phone" />
         </div>
       </div>
     </div>

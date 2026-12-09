@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="footer-container">
         <div className="footer-section about">
           <div className="logo">
-            <img src="/SoilBuddyLogoNoBG.png" alt="logo" />
+            <img src={`${process.env.PUBLIC_URL}/SoilBuddyLogoNoBG.png`} alt="logo" />
             <span className="logo_name">SOILBUDDY</span>
           </div>
           <p>

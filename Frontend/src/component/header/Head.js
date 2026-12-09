@@ -26,7 +26,7 @@ function Header() {
   return (
     <header className="header">
       <div className="logo">
-        <img src="/SoilBuddyLogoNoBG.png" alt="logo" />
+        <img src={`${process.env.PUBLIC_URL}/SoilBuddyLogoNoBG.png`} alt="logo" />
         <span className="logo_name">SOILBUDDY</span>
       </div>
 

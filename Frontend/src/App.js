@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Header from './component/header/Head';
 import Hero from './component/Hero/Hero';
 import Footer from './component/Footer/Footer';
@@ -15,7 +15,7 @@ function Home() {
     <div className="home">
       <div
         className="hero-wrapper"
-        style={{ backgroundImage: `url("/background1.jpg")` }}
+        style={{ backgroundImage: `url("${process.env.PUBLIC_URL}/background1.jpg")` }}
       >
         <Hero />
       </div>

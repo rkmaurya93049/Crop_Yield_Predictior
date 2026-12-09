@@ -126,7 +126,7 @@ const About = () => {
           </p>
         </div>
         <div className="about-logo">
-          <img src="/SoilBuddyLogoNoBGAnim.svg" alt="Soil Buddy Logo" />
+          <img src={`${process.env.PUBLIC_URL}/SoilBuddyLogoNoBGAnim.svg`} alt="Soil Buddy Logo" />
         </div>
       </header>
 
