@@ -6,6 +6,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
+from category_encoders.ordinal import OrdinalEncoder
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -13,12 +14,15 @@ from pydantic import BaseModel, Field
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
 
+# Compatibility shim for pickles created with older category_encoders.
+if not hasattr(OrdinalEncoder, "index_start"):
+    OrdinalEncoder.index_start = 1
+
 model = joblib.load(MODELS_DIR / "xgb_yield_model.pkl")
 encoder = joblib.load(MODELS_DIR / "target_encoder.pkl")
-# Compatibility shim for TargetEncoder/OrdinalEncoder pickles created with older category_encoders.
 if not hasattr(encoder, "min_group_lumping_"):
     encoder.min_group_lumping_ = {}
-if hasattr(encoder, "ordinal_encoder"):
+if hasattr(encoder, "ordinal_encoder") and encoder.ordinal_encoder is not None:
     if not hasattr(encoder.ordinal_encoder, "min_group_lumping_"):
         encoder.ordinal_encoder.min_group_lumping_ = {}
     if not hasattr(encoder.ordinal_encoder, "index_start"):
