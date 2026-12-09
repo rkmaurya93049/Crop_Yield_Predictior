@@ -1,7 +1,21 @@
 import gradio as gr
 import uvicorn
 
+try:
+    import spaces
+
+    gpu_decorator = spaces.GPU
+except Exception:
+    def gpu_decorator(fn):
+        return fn
+
 from Backend.yield_api.app import app as fastapi_app
+
+
+@gpu_decorator
+def health_ping():
+    return "Crop Yield Predictor API is running."
+
 
 with gr.Blocks(title="Crop Yield Predictor API") as demo:
     gr.Markdown(
