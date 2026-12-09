@@ -18,8 +18,11 @@ encoder = joblib.load(MODELS_DIR / "target_encoder.pkl")
 # Compatibility shim for TargetEncoder/OrdinalEncoder pickles created with older category_encoders.
 if not hasattr(encoder, "min_group_lumping_"):
     encoder.min_group_lumping_ = {}
-if hasattr(encoder, "ordinal_encoder") and not hasattr(encoder.ordinal_encoder, "min_group_lumping_"):
-    encoder.ordinal_encoder.min_group_lumping_ = {}
+if hasattr(encoder, "ordinal_encoder"):
+    if not hasattr(encoder.ordinal_encoder, "min_group_lumping_"):
+        encoder.ordinal_encoder.min_group_lumping_ = {}
+    if not hasattr(encoder.ordinal_encoder, "index_start"):
+        encoder.ordinal_encoder.index_start = 1
 
 RATE_LIMIT_REQUESTS = int(os.getenv("RATE_LIMIT_PER_MIN", "30"))
 RATE_LIMIT_WINDOW_SEC = 60.0
