@@ -46,7 +46,7 @@ function OutputPage({ result, response, onPredictAgain }) {
             <h2 className="output-title">Yield Predicted</h2>
 
             <div className="result-box">
-              <span>Result:</span> <strong>{result} Tons / Hectare</strong>
+              <span>Result:</span> <strong>{result} Kg / Hectare</strong>
             </div>
 
             <div className="response-box">
