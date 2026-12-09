@@ -1,3 +1,5 @@
+import os
+
 import gradio as gr
 import uvicorn
 
@@ -26,4 +28,5 @@ with gr.Blocks(title="Crop Yield Predictor API") as demo:
 app = gr.mount_gradio_app(fastapi_app, demo, path="/ui")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=7860)
+    port = int(os.getenv("GRADIO_SERVER_PORT", os.getenv("PORT", "7860")))
+    uvicorn.run(app, host="0.0.0.0", port=port)
