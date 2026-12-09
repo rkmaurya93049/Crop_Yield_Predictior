@@ -13,7 +13,7 @@ export default function FeaturesSection() {
     <section className="features">
       {features.map((feature, i) => (
         <div key={i} className="feature-card">
-          <img src={feature.img} alt={feature.title} />
+          <img src={`${process.env.PUBLIC_URL}${feature.img}`} alt={feature.title} />
           <h3>{feature.title}</h3>
         </div>
       ))}
