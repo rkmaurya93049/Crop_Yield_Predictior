@@ -1,5 +1,4 @@
 import gradio as gr
-from fastapi.middleware.cors import CORSMiddleware
 
 try:
     import spaces
@@ -10,7 +9,6 @@ except Exception:
         return fn
 
 from Backend.yield_api.app import (
-    allow_origins,
     health,
     predict_yield,
     root,
@@ -30,16 +28,9 @@ with gr.Blocks(title="Crop Yield Predictor API") as demo:
     )
 
 # Launch Gradio natively so HF ZeroGPU handles port/proxy binding,
-# then attach FastAPI routes and CORS directly onto demo.app.
+# then attach FastAPI routes directly onto demo.app.
 demo.launch(prevent_thread_lock=True)
 
-demo.app.add_middleware(
-    CORSMiddleware,
-    allow_origins=allow_origins,
-    allow_credentials=allow_origins != ["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 demo.app.add_api_route("/api", root, methods=["GET"])
 demo.app.add_api_route("/health", health, methods=["GET"])
 demo.app.add_api_route("/predict", predict_yield, methods=["POST"])
