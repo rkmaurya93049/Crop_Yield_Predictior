@@ -15,6 +15,9 @@ MODELS_DIR = BASE_DIR / "models"
 
 model = joblib.load(MODELS_DIR / "xgb_yield_model.pkl")
 encoder = joblib.load(MODELS_DIR / "target_encoder.pkl")
+# Compatibility shim for TargetEncoder pickles created with older category_encoders.
+if not hasattr(encoder, "min_group_lumping_"):
+    encoder.min_group_lumping_ = {}
 
 RATE_LIMIT_REQUESTS = int(os.getenv("RATE_LIMIT_PER_MIN", "30"))
 RATE_LIMIT_WINDOW_SEC = 60.0
